@@ -98,6 +98,23 @@ const DESSINS: Record<string, Dessin> = {
     images: [{ n: 3, legende: 'En bas' }, { n: 1, legende: 'En haut' }],
   },
 
+  // Puissance
+  'puissance-pompe-plyo': {
+    dossier: 'explosive-push-up',
+    images: [{ n: 1, legende: 'Au sol' }, { n: 3, legende: 'En l\'air' }],
+  },
+  'puissance-patineur': {
+    dossier: 'skater-hop',
+    images: [{ n: 1, legende: 'D\'un côté' }, { n: 3, legende: 'De l\'autre' }],
+  },
+
+  // Rotation
+  'rotation-copenhague': {
+    dossier: 'copenhagen-plank',
+    coteDessine: 'gauche', // comme pour la version tenue
+    images: [{ n: 2, legende: 'Bassin bas' }, { n: 3, legende: 'Bassin haut' }],
+  },
+
   // Abdos
   'releve-jambes-suspendu': {
     dossier: 'hanging-leg-raise',

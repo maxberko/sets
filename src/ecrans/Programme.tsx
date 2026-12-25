@@ -8,7 +8,7 @@ import { modifier, useDonnees } from '../lib/etat'
 import { aller } from '../lib/routeur'
 import { jourDe, lundiDe } from '../lib/semaine'
 
-const FILTRES = ['tous', 'pecs', 'abdos', 'mobilite', 'popup'] as const
+const FILTRES = ['tous', 'pecs', 'abdos', 'mobilite', 'popup', 'puissance', 'rotation'] as const
 type Filtre = (typeof FILTRES)[number]
 
 export function Programme() {

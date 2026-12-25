@@ -48,7 +48,7 @@ export function App() {
       if (!venue) return <ChoixLieu templateId={id} />
       if (venue !== 'salle' && venue !== 'tapis') return <Introuvable />
       const t = seance(id)!
-      return t.programme === 'mobilite' || t.programme === 'popup' ? (
+      return t.programme !== 'pecs' && t.programme !== 'abdos' ? (
         <LecteurMobilite templateId={id} />
       ) : (
         <LecteurForce templateId={id} venue={venue as Venue} />

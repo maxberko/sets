@@ -128,3 +128,29 @@ describe('la routine pop-up', () => {
     expect(dechargeConcerne('popup')).toBe(false)
   })
 })
+
+describe('la routine de puissance', () => {
+  const puissance = SEANCES.find((s) => s.id === 'puissance')!
+
+  it('suit les répétitions de la vidéo', () => {
+    expect(puissance.slots.map((s) => s.repsParCote ?? s.reps?.[1])).toEqual([5, 10, 5, 5, 5, 5, 10])
+  })
+
+  it('reste hors des formules et de la décharge', () => {
+    for (const f of FORMULES) expect(JOURS.flatMap((j) => planDe(f.id)[j])).not.toContain('puissance')
+    expect(dechargeConcerne('puissance')).toBe(false)
+  })
+})
+
+describe('la routine de rotation', () => {
+  const rotation = SEANCES.find((s) => s.id === 'rotation')!
+
+  it('va près de l\'échec au poids du corps et vise 8 à 12 avec charge', () => {
+    expect(rotation.slots.map((s) => s.reps ?? s.mode)).toEqual(['max', [8, 12], [8, 12], 'max-par-cote'])
+  })
+
+  it('reste hors des formules et de la décharge', () => {
+    for (const f of FORMULES) expect(JOURS.flatMap((j) => planDe(f.id)[j])).not.toContain('rotation')
+    expect(dechargeConcerne('rotation')).toBe(false)
+  })
+})

@@ -119,6 +119,39 @@ export const SEANCES: SessionTemplate[] = [
       { id: 'p6', role: 'Contrôle de hanche', mode: 'reps-par-cote', series: 1, repsParCote: 5, reposSec: 0, salle: 'popup-talon-90-90', tapis: 'popup-talon-90-90' },
     ],
   },
+  {
+    id: 'puissance',
+    // Hors des formules, comme la routine pop-up.
+    nom: 'Puissance',
+    sousTitre: 'Surf · explosivité',
+    programme: 'puissance',
+    minutes: { salle: 10, tapis: 10 },
+    demandeLieu: false,
+    slots: [
+      { id: 'x1', role: 'Une jambe', mode: 'reps-par-cote', series: 1, repsParCote: 5, reposSec: 0, salle: 'puissance-bulgare-saute', tapis: 'puissance-bulgare-saute' },
+      { id: 'x2', role: 'Chevilles', mode: 'reps', series: 1, reps: [10, 10], reposSec: 0, salle: 'puissance-pogos', tapis: 'puissance-pogos' },
+      { id: 'x3', role: 'Départ arrêté', mode: 'reps', series: 1, reps: [5, 5], reposSec: 0, salle: 'puissance-box-jump-assis', tapis: 'puissance-box-jump-assis' },
+      { id: 'x4', role: 'Tronc et bras', mode: 'reps', series: 1, reps: [5, 5], reposSec: 0, salle: 'puissance-slam', tapis: 'puissance-slam' },
+      { id: 'x5', role: 'Saut vertical', mode: 'reps', series: 1, reps: [5, 5], reposSec: 0, salle: 'puissance-squat-saute', tapis: 'puissance-squat-saute' },
+      { id: 'x6', role: 'Poussée explosive', mode: 'reps', series: 1, reps: [5, 5], reposSec: 0, salle: 'puissance-pompe-plyo', tapis: 'puissance-pompe-plyo' },
+      { id: 'x7', role: 'Poussée latérale', mode: 'reps', series: 1, reps: [10, 10], reposSec: 0, salle: 'puissance-patineur', tapis: 'puissance-patineur' },
+    ],
+  },
+  {
+    id: 'rotation',
+    // Hors des formules, comme les routines pop-up et puissance.
+    nom: 'Rotation',
+    sousTitre: 'Surf · obliques et tronc',
+    programme: 'rotation',
+    minutes: { salle: 8, tapis: 8 },
+    demandeLieu: false,
+    slots: [
+      { id: 'r1', role: 'Obliques suspendus', mode: 'max', series: 1, reposSec: 0, rir: 2, salle: 'rotation-moulin-suspendu', tapis: 'rotation-moulin-suspendu' },
+      { id: 'r2', role: 'Rotation du buste', mode: 'reps', series: 1, reps: [8, 12], reposSec: 0, salle: 'rotation-ballon', tapis: 'rotation-ballon' },
+      { id: 'r3', role: 'Diagonale', mode: 'reps-par-cote', series: 1, reps: [8, 12], reposSec: 0, salle: 'rotation-bucheron', tapis: 'rotation-bucheron' },
+      { id: 'r4', role: 'Obliques et adducteurs', mode: 'max-par-cote', series: 1, reposSec: 0, rir: 2, salle: 'rotation-copenhague', tapis: 'rotation-copenhague' },
+    ],
+  },
 ]
 
 export type Jour = 'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim'

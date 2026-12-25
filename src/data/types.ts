@@ -1,4 +1,4 @@
-export type Programme = 'pecs' | 'abdos' | 'mobilite' | 'popup'
+export type Programme = 'pecs' | 'abdos' | 'mobilite' | 'popup' | 'puissance' | 'rotation'
 export type Venue = 'salle' | 'tapis'
 
 /** Filled = at least one trial supports doing this. Hollow = clinical convention, no trial. */
@@ -58,7 +58,7 @@ export interface Exercise {
 }
 
 /** « max » : autant de répétitions propres que possible, donc aucun nombre à annoncer. */
-export type SlotMode = 'reps' | 'max' | 'temps' | 'temps-par-cote' | 'reps-par-cote'
+export type SlotMode = 'reps' | 'max' | 'max-par-cote' | 'temps' | 'temps-par-cote' | 'reps-par-cote'
 
 export interface Slot {
   id: string
@@ -66,7 +66,7 @@ export interface Slot {
   role: string
   mode: SlotMode
   series: number
-  /** For mode 'reps' */
+  /** For mode 'reps', and for 'reps-par-cote' when the target is a range. */
   reps?: [number, number]
   /** For timed modes, seconds. */
   secondes?: number

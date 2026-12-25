@@ -140,7 +140,7 @@ export function LecteurMobilite({ templateId }: { templateId: string }) {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div class="chiffre" style={{ fontSize: 'min(112px, calc(var(--hauteur-fenetre, 100dvh) * 0.13))', lineHeight: 0.88, letterSpacing: '-0.05em', marginLeft: '-6px' }}>
-              {slot.mode === 'max' ? 'Max' : (slot.repsParCote ?? slot.reps?.[1] ?? 0)}
+              {repsAffichees(slot)}
             </div>
             <div class="etiquette">
               {cote ? `répétitions · côté ${cote}` : 'répétitions'}
@@ -227,6 +227,14 @@ function creneaux(slots: Slot[]): CreneauReprise[] {
 
 function estChrono(slot: Slot | undefined): boolean {
   return slot?.mode === 'temps-par-cote' || slot?.mode === 'temps'
+}
+
+/** « 10 », « 8–12 » quand la cible est une fourchette, « Max » quand il n'y en a pas. */
+function repsAffichees(slot: Slot): string {
+  if (slot.mode === 'max' || slot.mode === 'max-par-cote') return 'Max'
+  if (slot.repsParCote !== undefined) return String(slot.repsParCote)
+  const [bas, haut] = slot.reps ?? [0, 0]
+  return bas === haut ? String(haut) : `${bas}–${haut}`
 }
 
 function coteDe(slot: Slot | undefined, etape: number): Cote {
