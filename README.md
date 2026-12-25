@@ -18,6 +18,13 @@ automatiquement, puisqu'il commence quand la série finit.
 
 **Le point de preuve.** Chaque exercice de mobilité porte un point plein quand au moins un essai clinique soutient le fait de le faire, un point creux quand il ne repose que sur l'anatomie et l'usage clinique. Six pleins, cinq creux. Aucun exercice à point creux n'est présenté comme de la prévention. C'est ce qui rend la promesse « basé sur les preuves » vérifiable au lieu d'être décorative.
 
+## La routine pop-up
+
+Six exercices pour le passage debout, repris d'un [reel de @surf_fitness_guy](https://www.instagram.com/p/Dg6zZ4qy0bX/)
+avec ses répétitions et ses deux versions, débutant et avancé. Elle se lance depuis
+Programme, quand on veut : elle n'est dans aucune formule et ne compte dans aucune cible
+hebdomadaire. Les six points de preuve sont creux.
+
 ## Les trois formules
 
 Elles décident du **nombre** de séances par semaine, jamais de leur contenu :

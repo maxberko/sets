@@ -88,6 +88,16 @@ const DESSINS: Record<string, Dessin> = {
     images: [{ n: 3, legende: 'En bas' }, { n: 1, legende: 'En haut' }],
   },
 
+  // Pop-up
+  'popup-pompe-explosive': {
+    dossier: 'explosive-push-up',
+    images: [{ n: 1, legende: 'Au sol' }, { n: 3, legende: 'En l\'air' }],
+  },
+  'popup-pompes': {
+    dossier: 'push-up',
+    images: [{ n: 3, legende: 'En bas' }, { n: 1, legende: 'En haut' }],
+  },
+
   // Abdos
   'releve-jambes-suspendu': {
     dossier: 'hanging-leg-raise',

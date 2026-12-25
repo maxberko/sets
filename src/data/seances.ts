@@ -101,6 +101,24 @@ export const SEANCES: SessionTemplate[] = [
       { id: 'm11', role: 'Épaules', mode: 'reps-par-cote', series: 2, repsParCote: 12, reposSec: 30, salle: 'rotation-externe', tapis: 'rotation-externe' },
     ],
   },
+  {
+    id: 'popup',
+    // Hors des trois formules : elle se lance depuis Programme, quand on veut, et
+    // ne compte dans aucune cible hebdomadaire.
+    nom: 'Pop-up',
+    sousTitre: 'Surf · force et mobilité',
+    programme: 'popup',
+    minutes: { salle: 8, tapis: 8 },
+    demandeLieu: false,
+    slots: [
+      { id: 'p1', role: 'Squat et buste', mode: 'reps', series: 1, reps: [10, 10], reposSec: 0, salle: 'popup-squat-thoracique', tapis: 'popup-squat-thoracique' },
+      { id: 'p2', role: 'Poussée explosive', mode: 'reps', series: 1, reps: [5, 5], reposSec: 0, salle: 'popup-pompe-explosive', tapis: 'popup-pompe-explosive' },
+      { id: 'p3', role: 'Poussée', mode: 'max', series: 1, reposSec: 0, salle: 'popup-pompes', tapis: 'popup-pompes' },
+      { id: 'p4', role: 'Genoux sous le buste', mode: 'reps', series: 1, reps: [10, 10], reposSec: 0, salle: 'popup-jack-knife', tapis: 'popup-jack-knife' },
+      { id: 'p5', role: 'Rotation de hanche', mode: 'reps', series: 1, reps: [10, 10], reposSec: 0, salle: 'popup-90-90', tapis: 'popup-90-90' },
+      { id: 'p6', role: 'Contrôle de hanche', mode: 'reps-par-cote', series: 1, repsParCote: 5, reposSec: 0, salle: 'popup-talon-90-90', tapis: 'popup-talon-90-90' },
+    ],
+  },
 ]
 
 export type Jour = 'lun' | 'mar' | 'mer' | 'jeu' | 'ven' | 'sam' | 'dim'
@@ -227,7 +245,7 @@ export function estSemaineDeDecharge(semaine: number): boolean {
  * la couper retirerait le stimulus sans rien récupérer en échange.
  */
 export function dechargeConcerne(programme: string): boolean {
-  return programme !== 'mobilite'
+  return programme === 'pecs' || programme === 'abdos'
 }
 
 /**

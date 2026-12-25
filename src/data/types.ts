@@ -1,4 +1,4 @@
-export type Programme = 'pecs' | 'abdos' | 'mobilite'
+export type Programme = 'pecs' | 'abdos' | 'mobilite' | 'popup'
 export type Venue = 'salle' | 'tapis'
 
 /** Filled = at least one trial supports doing this. Hollow = clinical convention, no trial. */
@@ -51,11 +51,14 @@ export interface Exercise {
   /** Ordered loading rungs for bodyweight work; index into this list is the current rung. */
   echelle?: string[]
   evidence?: Evidence
+  /** Deux façons de faire le même exercice, au choix, sans progression suivie. */
+  versions?: { debutant: string; avance: string }
   /** Note shown when the club may not have the station. */
   verifierEnSalle?: string
 }
 
-export type SlotMode = 'reps' | 'temps' | 'temps-par-cote' | 'reps-par-cote'
+/** « max » : autant de répétitions propres que possible, donc aucun nombre à annoncer. */
+export type SlotMode = 'reps' | 'max' | 'temps' | 'temps-par-cote' | 'reps-par-cote'
 
 export interface Slot {
   id: string

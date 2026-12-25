@@ -56,6 +56,13 @@ export function Fiche({ id }: { id: string }) {
           </ol>
         </Bloc>
 
+        {ex.versions && (
+          <Bloc titre="Choisis ta version">
+            <p style={{ fontSize: '15px', lineHeight: 1.5 }}><strong>Débutant</strong> · {ex.versions.debutant}</p>
+            <p style={{ fontSize: '15px', lineHeight: 1.5 }}><strong>Avancé</strong> · {ex.versions.avance}</p>
+          </Bloc>
+        )}
+
         <Bloc titre="Les points qui comptent">
           <ul style={{ display: 'flex', flexDirection: 'column', gap: '8px', margin: 0, padding: 0, listStyle: 'none', fontSize: '15px', lineHeight: 1.45 }}>
             {ex.points.map((p, i) => (

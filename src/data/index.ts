@@ -1,13 +1,14 @@
 import type { Exercise, SessionTemplate, Slot, Venue } from './types'
 import { EXERCICES } from './exercices'
 import { MOBILITE } from './mobilite'
+import { POPUP } from './popup'
 import { SEANCES, dechargeConcerne, seriesDeLaSemaine } from './seances'
 
 export * from './types'
 export * from './seances'
 export { SOURCES, source, sourcesFor } from './sources'
 
-export const TOUS_EXERCICES: Exercise[] = [...EXERCICES, ...MOBILITE]
+export const TOUS_EXERCICES: Exercise[] = [...EXERCICES, ...MOBILITE, ...POPUP]
 
 const PAR_ID = new Map(TOUS_EXERCICES.map((e) => [e.id, e]))
 const SEANCE_PAR_ID = new Map(SEANCES.map((s) => [s.id, s]))
@@ -82,10 +83,12 @@ export const NOM_PROGRAMME: Record<string, string> = {
   pecs: 'Pecs',
   abdos: 'Abdos',
   mobilite: 'Mobilité',
+  popup: 'Pop-up',
 }
 
 export const COULEUR_PROGRAMME: Record<string, string> = {
   pecs: 'var(--pecs)',
   abdos: 'var(--abdos)',
   mobilite: 'var(--mobilite)',
+  popup: 'var(--popup)',
 }

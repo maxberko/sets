@@ -8,7 +8,7 @@ import { modifier, useDonnees } from '../lib/etat'
 import { aller } from '../lib/routeur'
 import { jourDe, lundiDe } from '../lib/semaine'
 
-const FILTRES = ['tous', 'pecs', 'abdos', 'mobilite'] as const
+const FILTRES = ['tous', 'pecs', 'abdos', 'mobilite', 'popup'] as const
 type Filtre = (typeof FILTRES)[number]
 
 export function Programme() {
@@ -132,7 +132,7 @@ export function Programme() {
                     <span style={{ fontWeight: 600 }}>{t.nom}</span>
                     <span style={{ fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                       <span style={{ fontWeight: aujourdhui ? 600 : 400, color: aujourdhui ? 'var(--encre)' : 'var(--sourdine)' }}>
-                        {prevues === 0 ? 'hors formule' : jours.map((j) => NOM_JOUR[j]).join(' · ')}
+                        {prevues === 0 ? 'Quand tu veux' : jours.map((j) => NOM_JOUR[j]).join(' · ')}
                       </span>
                       {toutFait && <Coche taille={13} />}
                     </span>

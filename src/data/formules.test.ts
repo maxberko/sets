@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { FORMULES, JOURS, SEANCES, planDe, descriptionFormule, estSemaineDeDecharge, seriesDeLaSemaine, dechargeConcerne } from './seances'
-import { blocsDeSeance } from './index'
+import { TOUS_EXERCICES, blocsDeSeance, exercice, sourcesFor } from './index'
 
 /**
  * Le plan est de la donnée écrite à la main : rien n'empêche de compter faux ou de
@@ -97,5 +97,34 @@ describe('semaine de décharge', () => {
     expect(dechargeConcerne('mobilite')).toBe(false)
     const mobilite = SEANCES.find((s) => s.id === 'mobilite')!
     expect(blocsDeSeance(mobilite, 'tapis', 5)).toEqual(blocsDeSeance(mobilite, 'tapis', 4))
+  })
+})
+
+describe('le catalogue', () => {
+  it('donne un exercice existant à chaque créneau, en salle comme sur tapis', () => {
+    for (const s of SEANCES) {
+      for (const slot of s.slots) {
+        expect(exercice(slot.salle), `${s.id}/${slot.id} salle`).toBeDefined()
+        expect(exercice(slot.tapis), `${s.id}/${slot.id} tapis`).toBeDefined()
+      }
+    }
+  })
+
+  it('ne réutilise aucun identifiant et ne cite que des sources connues', () => {
+    expect(new Set(TOUS_EXERCICES.map((e) => e.id)).size).toBe(TOUS_EXERCICES.length)
+    for (const e of TOUS_EXERCICES) expect(sourcesFor(e.sources).length, e.id).toBe(e.sources.length)
+  })
+})
+
+describe('la routine pop-up', () => {
+  const popup = SEANCES.find((s) => s.id === 'popup')!
+
+  it('suit les répétitions de la vidéo', () => {
+    expect(popup.slots.map((s) => (s.mode === 'max' ? 'max' : (s.repsParCote ?? s.reps?.[1])))).toEqual([10, 5, 'max', 10, 10, 5])
+  })
+
+  it('reste hors des formules et de la décharge', () => {
+    for (const f of FORMULES) expect(JOURS.flatMap((j) => planDe(f.id)[j])).not.toContain('popup')
+    expect(dechargeConcerne('popup')).toBe(false)
   })
 })

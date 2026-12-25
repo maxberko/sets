@@ -67,7 +67,7 @@ export function LecteurMobilite({ templateId }: { templateId: string }) {
 
   useHauteurFenetre()
   // En fin de séance, c'est l'encre : l'écran de fin ne peint pas le fond lui-même.
-  useFond(fini ? 'var(--encre)' : COULEUR_PROGRAMME.mobilite ?? 'var(--papier)')
+  useFond(fini ? 'var(--encre)' : COULEUR_PROGRAMME[t?.programme ?? 'mobilite'] ?? 'var(--papier)')
 
   const etapeSuivante = () => {
     if (!slot || !ex) return
@@ -110,7 +110,7 @@ export function LecteurMobilite({ templateId }: { templateId: string }) {
   const avancement = chrono && duree > 0 ? ((duree - restant) / duree) * 100 : 0
 
   return (
-    <div class="ecran lecteur" style={{ background: COULEUR_PROGRAMME.mobilite, color: 'var(--sur-couleur)' }}>
+    <div class="ecran lecteur" style={{ background: COULEUR_PROGRAMME[t.programme], color: 'var(--sur-couleur)' }}>
       <Entete
         surCouleur
         gauche={
@@ -140,7 +140,7 @@ export function LecteurMobilite({ templateId }: { templateId: string }) {
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div class="chiffre" style={{ fontSize: 'min(112px, calc(var(--hauteur-fenetre, 100dvh) * 0.13))', lineHeight: 0.88, letterSpacing: '-0.05em', marginLeft: '-6px' }}>
-              {slot.repsParCote ?? slot.reps?.[1] ?? 0}
+              {slot.mode === 'max' ? 'Max' : (slot.repsParCote ?? slot.reps?.[1] ?? 0)}
             </div>
             <div class="etiquette">
               {cote ? `répétitions · côté ${cote}` : 'répétitions'}
@@ -152,6 +152,12 @@ export function LecteurMobilite({ templateId }: { templateId: string }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', flex: 1, paddingTop: '22px', paddingBottom: '10px' }}>
           <h2 style={{ fontSize: '28px' }}>{ex.nom}</h2>
           <p style={{ fontSize: '19px', lineHeight: 1.35, fontWeight: 500, textWrap: 'balance' }}>{ex.points[0]}</p>
+          {ex.versions && (
+            <div style={{ fontSize: '15px', lineHeight: 1.4 }}>
+              <p><strong>Débutant</strong> · {ex.versions.debutant}</p>
+              <p><strong>Avancé</strong> · {ex.versions.avance}</p>
+            </div>
+          )}
           <button
             onClick={() => aller(`/exercice/${ex.id}`)}
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', width: '100%', fontSize: '15px', fontWeight: 600, minHeight: 'var(--cible)' }}
@@ -268,10 +274,22 @@ function FinMobilite({ templateId, debut, journal }: { templateId: string; debut
   }
 
   const minutes = Math.max(1, Math.round((Date.now() - debut) / 60000))
+  // La question ne sert qu'à allonger les maintiens. Une séance sans aucun chrono
+  // n'a rien à en faire : on l'enregistre, sans demander pour rien.
+  const chronometree = journal.some((s) => s.secondes)
   const pleines = new Set(journal.map((j) => j.exerciceId)).size
 
   // La réponse clôt l'écran : c'est elle qui enregistre la séance, donc pas de
   // bouton « Revenir » qui permettrait de partir sans l'avoir donnée.
+  if (!chronometree)
+    return (
+      <FinSeance bilan={bilanDeSeance(pleines, minutes)}>
+        <button disabled={enregistre} onClick={() => noter(false)} style={{ ...BOUTON_PLEIN, opacity: enregistre ? 0.4 : 1 }}>
+          Enregistrer la séance
+        </button>
+      </FinSeance>
+    )
+
   return (
     <FinSeance bilan={bilanDeSeance(pleines, minutes)}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '6px', borderTop: '1px solid rgba(243,245,242,0.3)' }}>
